@@ -1,0 +1,31 @@
+a {
+  text-decoration: none;
+  color: blue
+}
+
+a:link {
+  text-decoration: none;
+  color: blue
+}
+
+a:visited {
+  text-decoration: none;
+  color: purple;
+}
+
+a:hover {
+  text-decoration: none;
+  color: green;
+}
+
+a:focus {
+  text-decoration: none;
+  
+  outline: 2px solid green;
+  outlin-offset: 2px
+}
+
+a:active {
+  text-decoration: none;
+  color: yellow;
+}
