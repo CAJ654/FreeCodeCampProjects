@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run Python</title>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+</head>
+<body>
+<h1 id="title">Run Python</h1>
+<p><a href="./">Back</a></p>
+<h2>Source</h2>
+<pre id="src"></pre>
+<h2>Output</h2>
+<pre id="out">Loading Python...</pre>
+<div id="try" hidden>
+<h2>Try it</h2>
+<p>Runs in this script's namespace, call any function the script defines, e.g. <code>name(arg1, arg2)</code></p>
+<form id="f"><input id="expr" size="60" disabled> <button disabled>Run</button></form>
+</div>
+<script>
+const file = new URLSearchParams(location.search).get("file");
+const out = document.getElementById("out");
+(async () => {
+  // Only allow plain .py filenames from this site.
+  if (!file || !/^[\w.-]+\.py$/.test(file)) { out.textContent = "No valid ?file=name.py given."; return; }
+  document.getElementById("title").textContent = file;
+  const code = await (await fetch(file)).text();
+  document.getElementById("src").textContent = code;
+  const py = await loadPyodide();
+  out.textContent = "";
+  py.setStdout({ batched: s => out.textContent += s + "\n" });
+  py.setStderr({ batched: s => out.textContent += s + "\n" });
+  py.setStdin({ stdin: () => prompt("input() asked for:") });
+  try { await py.runPythonAsync(code); } catch (e) { out.textContent += e.message; }
+  // Functions defined by the script stay callable from this box.
+  // Only scripts that define functions have something to call.
+  if (!/^def\s/m.test(code)) return;
+  document.getElementById("try").hidden = false;
+  f.querySelectorAll("input,button").forEach(e => e.disabled = false);
+  f.onsubmit = async ev => {
+    ev.preventDefault();
+    const line = expr.value;
+    out.textContent += ">>> " + line + "\n";
+    try {
+      const r = await py.runPythonAsync(line);
+      if (r !== undefined) out.textContent += String(r) + "\n";
+    } catch (e) { out.textContent += e.message + "\n"; }
+  };
+})();
+</script>
+</body>
+</html>
