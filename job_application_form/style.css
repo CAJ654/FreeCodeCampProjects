@@ -1,0 +1,39 @@
+input:invalid, select:invalid, textarea:invalid {
+  border-color: red;
+}
+
+input:valid, select:valid, textarea:valid {
+  border-color: green;
+}
+
+input:focus, textarea:focus {
+  border-color: blue;
+  outline: none;
+}
+
+button:hover {
+  background-color: lightblue;
+}
+
+/* Native radios ignore border and background, so remove the default look */
+.radio-group input[type="radio"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid gray;
+  border-radius: 50%;
+}
+
+.radio-group input[type="radio"]:checked {
+  border-color: blue;
+  background-color: blue;
+  box-shadow: 0 0 5px blue;
+}
+
+.radio-group input[type="radio"]:checked + label {
+  color: blue;
+}
+
+input:first-of-type {
+  border-width: 3px;
+}
