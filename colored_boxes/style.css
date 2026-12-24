@@ -1,0 +1,33 @@
+body{
+  background-color: #f4f4f4;
+}
+
+.color-grid {
+  display: flex;
+  gap: 10px; /* Adds clean spacing between the squares */
+}
+
+.color-box{
+  width: 100px;
+  height: 100px;
+}
+
+.color1{
+  background-color: #00FF00;
+}
+
+.color2{
+  background-color: rgb(255,255,0)
+}
+
+.color3{
+  background-color: red;
+}
+
+.color4{  
+  background-color: hsl(300, 100%, 50%);
+}
+
+.color5{
+  background-color: rgb(0, 0, 255);
+}
